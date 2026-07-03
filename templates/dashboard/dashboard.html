@@ -4,8 +4,14 @@
 
 <h1>Bem-vindo, {{ user.username }}!</h1>
 
-<p>Altura: {{ profile.height }} m</p>
-<p>Nível de atividade: {{ profile.get_activity_level_display }}</p>
+<h2>Evolução do Peso</h2>
+<canvas id="weightChart"></canvas>
+
+<h2>Evolução (Cintura)</h2>
+<canvas id="waistChart"></canvas>
+
+<!-- <p>Altura: {{ profile.height }} m</p>
+<p>Nível de atividade: {{ profile.get_activity_level_display }}</p> -->
 
 <form method="post" action="{% url 'accounts:logout' %}">
     {% csrf_token %}
@@ -14,4 +20,52 @@
     </button>
 </form>
 
+
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const weightLabels = JSON.parse(
+    document.getElementById('weights-labels').textContent
+);
+
+const weightData = JSON.parse(
+    document.getElementById('weights-data').textContent
+);
+
+new Chart(document.getElementById('weightChart'), {
+    type: 'line',
+    data: {
+        labels: weightLabels,
+        datasets: [{
+            label: 'Peso (kg)',
+            data: weightData,
+            borderWidth: 2
+        }]
+    }
+});
+
+
+const waistLabels = JSON.parse(
+    document.getElementById('measurements-labels').textContent
+);
+
+const waistData = JSON.parse(
+    document.getElementById('waist-data').textContent
+);
+
+new Chart(document.getElementById('waistChart'), {
+    type: 'line',
+    data: {
+        labels: waistLabels,
+        datasets: [{
+            label: 'Cintura (cm)',
+            data: waistData,
+            borderWidth: 2
+        }]
+    }
+});
+</script>
 {% endblock %}

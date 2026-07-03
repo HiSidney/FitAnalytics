@@ -28,4 +28,8 @@ urlpatterns = [
         'dashboard/',
         include('dashboard.urls'),
     ),
+    path(
+        'body/',
+        include('body.urls'),
+    ),
 ]
