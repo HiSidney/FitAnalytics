@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Bem-vindo, {{ user.username }}!</h1>
+
+<p>Altura: {{ profile.height }} m</p>
+<p>Nível de atividade: {{ profile.get_activity_level_display }}</p>
+
+<form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button type="submit">
+        Sair
+    </button>
+</form>
+
+{% endblock %}

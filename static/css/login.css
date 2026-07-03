@@ -1,0 +1,16 @@
+:root{
+    --bg:#0B0F0D;
+    --bg-secondary:#141C18;
+
+    --surface:#1E2B25;
+    --border:#33463F;
+
+    --text:#E8ECE8;
+    --text-secondary:#AAB3AE;
+
+    --primary:#5C8871;
+    --primary-hover:#7EA28D;
+
+    --inter: "Inter", sans-serif;
+    --marope: "Manrope", sans-serif;
+}
