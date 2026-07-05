@@ -1,74 +1,160 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/weight_form.css' %}">
+{% endblock %}
 
 {% block content %}
 
 <main>
 
-    <section id="add-weight">
+    <div class="row g-4">
 
-        <h1>Registrar Peso</h1>
-        
-        <form method="post">
-            
-            {% csrf_token %}
-            
-            <div class="form-group">
-                <label for="{{ form.weight.id_for_label }}">
-                    Peso
-                </label>
-                {{ form.weight }}
-                {{ form.weight.errors }}
-            </div>
+        <!-- Formulário -->
+        <div class="col-lg-4">
 
-            <div class="form-group">
-                <label for="{{ form.date.id_for_label }}">
-                    Data
-                </label>
-                {{ form.date }}
-                {{ form.date.errors }}
-            </div>
+            <section class="card shadow-sm border-0">
 
-            <div class="form-group">
-                <label for="{{ form.notes.id_for_label }}">
-                    Notas
-                </label>
-                {{ form.notes }}
-                {{ form.notes.errors }}
-            </div>
-            
-            <button type="submit">
-                Salvar
-            </button>
-            
-        </form>
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h4 mb-0">Registrar Peso</h2>
+                </div>
 
-    </section>
+                <div class="card-body">
 
-    <section id="weight-history">
+                    <form method="post" novalidate>
 
-        <h2>Histórico de Peso</h2>
+                        {% csrf_token %}
 
-        <table>
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.weight.id_for_label }}">
+                                Peso (kg)
+                            </label>
+                            {{ form.weight }}
+                            <div class="text-danger small">
+                                {{ form.weight.errors }}
+                            </div>
+                        </div>
 
-            <tr>
-                <th>Data</th>
-                <th>Peso</th>
-                <th colspan="2">Ações</th>
-            </tr>
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.date.id_for_label }}">
+                                Data
+                            </label>
+                            {{ form.date }}
+                            <div class="text-danger small">
+                                {{ form.date.errors }}
+                            </div>
+                        </div>
 
-            <tr>
-                <td>06-03-2009</td>
-                <td>78.56</td>
+                        <div class="mb-4">
+                            <label class="form-label" for="{{ form.notes.id_for_label }}">
+                                Observações
+                            </label>
+                            {{ form.notes }}
+                            <div class="text-danger small">
+                                {{ form.notes.errors }}
+                            </div>
+                        </div>
 
-                <td>Editar</td>
-                
-                <td>Excluir</td>
-            </tr>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Salvar Registro
+                            </button>
+                        </div>
 
-        </table>
+                    </form>
 
-    </section>
-    
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Histórico -->
+        <div class="col-lg-8">
+
+            <section class="card shadow-sm border-0">
+
+                <div class="card-header">
+                    <h2 class="h4 mb-0">Histórico de Peso</h2>
+                </div>
+
+                <div class="card-body p-0">
+
+                    {% if weights %}
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle mb-0">
+
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Peso (kg)</th>
+                                        <th class="text-center" colspan="2">Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for weight in weights %}
+
+                                        <tr>
+
+                                            <td>{{ weight.date }}</td>
+
+                                            <td>
+                                                <strong>{{ weight.weight }}</strong>
+                                            </td>
+
+                                            <td class="text-center">
+
+                                                <a href="{% url 'body:weight_edit' weight.pk %}"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    Editar
+                                                </a>
+
+                                            </td>
+                                            <td>
+                                                <form method="post"
+                                                    action="{% url 'body:weight_delete' weight.pk %}">
+
+                                                    {% csrf_token %}
+
+                                                    <button class="btn btn-danger btn-sm">
+                                                        Excluir
+                                                    </button>
+
+                                                </form>
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="p-4 text-center text-muted">
+                            Nenhum registro de peso encontrado.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
 </main>
 
 {% endblock %}

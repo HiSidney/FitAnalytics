@@ -1,27 +1,151 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/bodymeasurement_form.css' %}">
+{% endblock %}
 
 {% block content %}
 
 <main>
 
-    <section id="add-bodymeasurement">
+    <div class="grid">
 
-        <h2>Registrar Medidas</h2>
-        
-        <form method="post">
-            
-            {% csrf_token %}
-            
-            {{ form.as_p }}
-            
-            <button type="submit">
-                Salvar
-            </button>
-            
-        </form>
-        
-    </section>
-    
+        <!-- Formulário -->
+        <section class="card">
+
+            <div class="card-header">
+                <h2>Registrar Medidas Corporais</h2>
+                <p>Adicione uma nova medição para acompanhar sua evolução.</p>
+            </div>
+
+            <div class="card-body">
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% for field in form %}
+
+                        <div class="form-group">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {{ field.errors }}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <button type="submit" class="btn-primary">
+                        Salvar Medidas
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Histórico -->
+
+        <section class="card">
+
+            <div class="card-header">
+                <h2>Histórico de Medidas</h2>
+                <p>Confira todas as medições registradas.</p>
+            </div>
+
+            <div class="card-body">
+
+                {% if measurements %}
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Data</th>
+                                <th>Cintura (cm)</th>
+                                <th>Ações</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for measurement in measurements %}
+
+                            <tr>
+
+                                <td>{{ measurement.date }}</td>
+
+                                <td>
+                                    <strong>{{ measurement.waist }}</strong>
+                                </td>
+
+                                <td class="actions">
+
+                                    <a href="{% url 'body:measurement_edit' measurement.pk %}"
+                                       class="btn-edit">
+                                        Editar
+                                    </a>
+
+                                    <form method="post"
+                                          action="{% url 'body:measurement_delete' measurement.pk %}">
+
+                                        {% csrf_token %}
+
+                                        <button class="btn-delete">
+                                            Excluir
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <h3>Nenhuma medida registrada</h3>
+
+                    <p>
+                        Cadastre sua primeira medição para acompanhar sua evolução.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </div>
+
 </main>
 
 {% endblock %}

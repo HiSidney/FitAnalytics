@@ -1,0 +1,295 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f4f6f9;
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color:#2d3748;
+    line-height:1.5;
+}
+
+/* ==========================
+   LAYOUT
+========================== */
+
+.container{
+    max-width:1200px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:30px;
+}
+
+@media(max-width:900px){
+
+    .row{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.card{
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card-header{
+    background:#2563eb;
+    color:white;
+    padding:18px 24px;
+}
+
+.card-header h2{
+    font-size:1.3rem;
+    font-weight:600;
+}
+
+.card-body{
+    padding:25px;
+}
+
+/* ==========================
+   FORMULÁRIO
+========================== */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:8px;
+    font-weight:600;
+    color:#374151;
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+    padding:12px 15px;
+
+    border:1px solid #d1d5db;
+    border-radius:8px;
+
+    font-size:15px;
+
+    transition:.25s;
+    background:white;
+
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+.errorlist{
+    list-style:none;
+    color:#dc2626;
+    margin-top:6px;
+    font-size:.9rem;
+}
+
+/* ==========================
+   BOTÃO
+========================== */
+
+button{
+
+    padding:14px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#2563eb;
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* ==========================
+   TABELA
+========================== */
+
+.table-responsive{
+    overflow-x:auto;
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#f8fafc;
+
+}
+
+th{
+
+    text-align:left;
+    padding:16px;
+
+    font-weight:600;
+    color:#4b5563;
+
+    border-bottom:2px solid #e5e7eb;
+
+}
+
+td{
+
+    padding:16px;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+tbody tr{
+
+    transition:.2s;
+
+}
+
+tbody tr:hover{
+
+    background:#f9fafb;
+
+}
+
+/* ==========================
+   LINKS DOS BOTÕES
+========================== */
+
+.btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.btn-edit{
+
+    background:#3b82f6;
+    color:white;
+
+}
+
+.btn-edit:hover{
+
+    background:#2563eb;
+
+}
+
+.btn-delete{
+
+    background:#ef4444;
+    color:white;
+
+}
+
+.btn-delete:hover{
+
+    background:#dc2626;
+
+}
+
+/* ==========================
+   SEM REGISTROS
+========================== */
+
+.empty{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#6b7280;
+
+}
+
+/* ==========================
+   TÍTULOS
+========================== */
+
+h1,
+h2{
+
+    margin-bottom:20px;
+
+}
+
+h1{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+h2{
+
+    font-size:1.4rem;
+
+}
