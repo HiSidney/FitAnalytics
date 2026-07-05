@@ -2,18 +2,73 @@
 
 {% block content %}
 
-<h1>Registrar Peso</h1>
+<main>
 
-<form method="post">
+    <section id="add-weight">
 
-    {% csrf_token %}
+        <h1>Registrar Peso</h1>
+        
+        <form method="post">
+            
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.weight.id_for_label }}">
+                    Peso
+                </label>
+                {{ form.weight }}
+                {{ form.weight.errors }}
+            </div>
 
-    {{ form.as_p }}
+            <div class="form-group">
+                <label for="{{ form.date.id_for_label }}">
+                    Data
+                </label>
+                {{ form.date }}
+                {{ form.date.errors }}
+            </div>
 
-    <button type="submit">
-        Salvar
-    </button>
+            <div class="form-group">
+                <label for="{{ form.notes.id_for_label }}">
+                    Notas
+                </label>
+                {{ form.notes }}
+                {{ form.notes.errors }}
+            </div>
+            
+            <button type="submit">
+                Salvar
+            </button>
+            
+        </form>
 
-</form>
+    </section>
+
+    <section id="weight-history">
+
+        <h2>Histórico de Peso</h2>
+
+        <table>
+
+            <tr>
+                <th>Data</th>
+                <th>Peso</th>
+                <th colspan="2">Ações</th>
+            </tr>
+
+            <tr>
+                <td>06-03-2009</td>
+                <td>78.56</td>
+
+                <td>Editar</td>
+                
+                <td>Excluir</td>
+            </tr>
+
+        </table>
+
+    </section>
+    
+</main>
 
 {% endblock %}

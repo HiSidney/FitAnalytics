@@ -1,9 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,12 +12,15 @@
     <link rel="stylesheet" href="{% static 'css/login.css' %}">
 
     <title>Login in</title>
+
 </head>
+
 <body>
     
     <div class="container">
 
         <h1>Login</h1>
+        <p>Entre com suas credenciais para continuar.</p>
 
         <form method="post">
 
@@ -58,6 +59,11 @@
             </button>
 
         </form>
+
+        <div class="footer">
+            Não possui uma conta?
+            <a href="/accounts/register/">Cadastre-se</a>
+        </div>
        
     </div>
 

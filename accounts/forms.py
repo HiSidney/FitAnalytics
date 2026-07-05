@@ -9,20 +9,34 @@ class RegisterForm(UserCreationForm):
     username = forms.CharField(
         label="Usuário",
         max_length=150,
+        widget=forms.TextInput(attrs={
+            "class": "form-control",
+            "placeholder": "Digite seu usuário",
+        }),
     )
 
     email = forms.EmailField(
         label="E-mail",
+        widget=forms.EmailInput(attrs={
+            "class": "form-control",
+            "placeholder": "Digite seu e-mail",
+        }),
     )
 
     password1 = forms.CharField(
         label="Senha",
-        widget=forms.PasswordInput,
+        widget=forms.PasswordInput(attrs={
+            "class": "form-control",
+            "placeholder": "Digite sua senha",
+        }),
     )
 
     password2 = forms.CharField(
         label="Confirmar senha",
-        widget=forms.PasswordInput,
+        widget=forms.PasswordInput(attrs={
+            "class": "form-control",
+            "placeholder": "Digite sua senha",
+        }),
     )
 
     class Meta:

@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> -->
 
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
@@ -22,15 +22,71 @@
 
 <body>
 
-Navbar
+<header>
+    <aside class="sidebar">
 
-Sidebar
+        <div class="logo">
+            <a href="/dashboard/">
+                Fit<span>Analytics</span>
+            </a>
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="/dashboard/" class="active">🏠 Home</a></li>
+                <li><a href="/body/weight/new/">⚖️ Peso</a></li>
+                <li><a href="/body/measurements/new/">📏 Medidas Corporais</a></li>
+                <li><a href="#">🏋️ Exercícios</a></li>
+                <li><a href="#">🥗 Alimentação</a></li>
+                <li><a href="#">💧 Hidratação</a></li>
+                <li><a href="#">😴 Sono</a></li>
+                <li><a href="#">🎯 Metas</a></li>
+                <li><a href="#">📄 Relatórios</a></li>
+                <li><a href="#">📊 Analytics</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="/accounts/profile/" class="profile">
+                <img src="{% static 'images/default-profile.png' %}" alt="Perfil">
+
+                <div>
+                    <strong>{{ user.username }}</strong>
+                    <small>Meu Perfil</small>
+                </div>
+
+            </a>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button class="btn-logout" type="submit">
+                    Sair
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+</header>
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
 
 {% block content %}
 
 {% endblock %}
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> -->
 
 <script src="{% static 'js/main.js' %}"></script>
 

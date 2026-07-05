@@ -1,25 +1,53 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
 
 {% block content %}
+<main>
 
-<h1>Bem-vindo, {{ user.username }}!</h1>
+    <div class="dashboard">
+        
+        <header class="dashboard-header">
+            <div>
+                <h1>Olá, {{ user.username }} 👋</h1>
+                <p>Acompanhe sua evolução física.</p>
+            </div>
+            
+            <!-- <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button class="btn-logout" type="submit">
+                    Sair
+                </button>
+            </form> -->
+        </header>
+        
+        <section class="cards">
+            
+            <div class="card">
+                <h3>Evolução do Peso</h3>
+                <canvas id="weightChart"></canvas>
+            </div>
+            
+            <div class="card">
+                <h3>Evolução da Cintura</h3>
+                <canvas id="waistChart"></canvas>
+            </div>
 
-<h2>Evolução do Peso</h2>
-<canvas id="weightChart"></canvas>
+            {{ weights_labels|json_script:"weights-labels" }}
+            {{ weights_data|json_script:"weights-data" }}
 
-<h2>Evolução (Cintura)</h2>
-<canvas id="waistChart"></canvas>
+            {{ measurements_labels|json_script:"measurements-labels" }}
+            {{ waist_data|json_script:"waist-data" }}
+            
+        </section>
+        
+    </div>
 
-<!-- <p>Altura: {{ profile.height }} m</p>
-<p>Nível de atividade: {{ profile.get_activity_level_display }}</p> -->
-
-<form method="post" action="{% url 'accounts:logout' %}">
-    {% csrf_token %}
-    <button type="submit">
-        Sair
-    </button>
-</form>
-
+</main>
 
 {% endblock %}
 
@@ -27,45 +55,52 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-const weightLabels = JSON.parse(
-    document.getElementById('weights-labels').textContent
-);
 
-const weightData = JSON.parse(
-    document.getElementById('weights-data').textContent
-);
+    // pega as datas ex: {'weights_labels': ['29/06', '06/07'],
+    const weightLabels = JSON.parse(
+        document.getElementById('weights-labels').textContent
+    ); 
 
-new Chart(document.getElementById('weightChart'), {
-    type: 'line',
-    data: {
-        labels: weightLabels,
-        datasets: [{
-            label: 'Peso (kg)',
-            data: weightData,
-            borderWidth: 2
-        }]
-    }
-});
+    // pega os peso ex: 'weights_data': [175.0, 68.0],
+    const weightData = JSON.parse(
+        document.getElementById('weights-data').textContent
+    );
+
+    console.log(weightLabels);
+
+    new Chart(document.getElementById('weightChart'), {
+        type: 'line',
+        data: {
+            labels: weightLabels,
+            datasets: [{
+                label: 'Peso (kg)',
+                data: weightData,
+                borderWidth: 2,
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1,
+            }]
+        }
+    });
 
 
-const waistLabels = JSON.parse(
-    document.getElementById('measurements-labels').textContent
-);
+    const waistLabels = JSON.parse(
+        document.getElementById('measurements-labels').textContent
+    );
 
-const waistData = JSON.parse(
-    document.getElementById('waist-data').textContent
-);
+    const waistData = JSON.parse(
+        document.getElementById('waist-data').textContent
+    );
 
-new Chart(document.getElementById('waistChart'), {
-    type: 'line',
-    data: {
-        labels: waistLabels,
-        datasets: [{
-            label: 'Cintura (cm)',
-            data: waistData,
-            borderWidth: 2
-        }]
-    }
-});
+    new Chart(document.getElementById('waistChart'), {
+        type: 'line',
+        data: {
+            labels: waistLabels,
+            datasets: [{
+                label: 'Cintura (cm)',
+                data: waistData,
+                borderWidth: 2
+            }]
+        }
+    });
 </script>
 {% endblock %}

@@ -14,3 +14,203 @@
     --inter: "Inter", sans-serif;
     --marope: "Manrope", sans-serif;
 }
+
+.message{
+    padding:15px;
+    margin:20px 0;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.success{
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.warning{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.info{
+    background:#dbeafe;
+    color:#1e40af;
+}
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Inter, sans-serif;
+    background:#f4f6fa;
+}
+
+/* Sidebar */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:270px;
+    height:100vh;
+
+    background:#111827;
+
+    display:flex;
+    flex-direction:column;
+
+    color:white;
+
+    padding:25px;
+}
+
+/* Logo */
+
+.logo{
+    margin-bottom:40px;
+}
+
+.logo a{
+    color:white;
+    text-decoration:none;
+    font-size:1.7rem;
+    font-weight:700;
+}
+
+.logo span{
+    color:#3b82f6;
+}
+
+/* Menu */
+
+.menu{
+    flex:1;
+}
+
+.menu ul{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:8px;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    text-decoration:none;
+
+    color:#cbd5e1;
+
+    padding:14px 18px;
+
+    border-radius:12px;
+
+    transition:.25s;
+}
+
+.menu a:hover{
+    background:#1f2937;
+    color:white;
+    transform:translateX(5px);
+}
+
+.menu a.active{
+    background:#2563eb;
+    color:white;
+}
+
+/* Rodapé */
+
+.sidebar-footer{
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    padding-top:20px;
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    text-decoration:none;
+
+    color:white;
+
+    margin-bottom:20px;
+}
+
+.profile img{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:#374151;
+}
+
+.profile strong{
+
+    display:block;
+}
+
+.profile small{
+
+    color:#9ca3af;
+}
+
+.btn-logout{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#ef4444;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-logout:hover{
+
+    background:#dc2626;
+}
+
+/* Conteúdo */
+
+main{
+
+    margin-left:270px;
+
+    padding:40px;
+}

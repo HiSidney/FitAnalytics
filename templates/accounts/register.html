@@ -1,24 +1,88 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html>
 <head>
-    <meta charset="UTF-8">
+
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    
+
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+
     <title>Cadastro</title>
 </head>
 <body>
 
-<h1>Cadastro do FitAnalytics</h1>
+    <div class="container">
+        
+        <h1>Cadastro do FitAnalytics</h1>
+        
+        <p>Se você está vendo esta mensagem, o template está sendo carregado.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    Usuário
+                </label>
 
-<p>Se você está vendo esta mensagem, o template está sendo carregado.</p>
+                {{ form.username }}
 
-<form method="post">
-    {% csrf_token %}
+                {{ form.username.erros }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    E-mail
+                </label>
 
-    {{ form.as_p }}
+                {{ form.email }}
 
-    <button type="submit">
-        Cadastrar
-    </button>
-</form>
+                {{ form.email.erros }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password1.id_for_label }}">
+                    Senha
+                </label>
+
+                {{ form.password1 }}
+
+                {{ form.password1.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password2.id_for_label }}">
+                    Confirmar senha
+                </label>
+
+                {{ form.password2 }}
+
+                {{ form.password2.errors }}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+            
+            <button type="submit">
+                Criar Conta
+            </button>
+        </form>
+
+        <div class="footer">
+            Já possui uma conta?
+            <a href="/accounts/login/">
+                Entrar
+            </a>
+        </div>
+        
+    </div>
 
 </body>
 </html>

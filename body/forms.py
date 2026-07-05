@@ -4,15 +4,31 @@ from .models import Weight, BodyMeasurement
 class WeightForm(forms.ModelForm):
     class Meta:
         model = Weight
+
         fields = ["weight", "date", "notes"]
+
         widgets = {
-            "date": forms.DateInput(attrs={"type": "date"}),
-            "notes": forms.Textarea(attrs={"rows": 3}),
+            "weight": forms.NumberInput(attrs={
+                "class": "form-control",
+                "step": "0.01",
+                "placeholder": "Ex.: 1.75",
+            }),
+
+            "date": forms.DateInput(attrs={
+                "type": "date",
+                "class": "form-control",
+            }),
+
+            "notes": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3,
+            }),
         }
 
 class BodyMeasurementForm(forms.ModelForm):
     class Meta:
         model = BodyMeasurement
+
         fields = [
             "date",
             "neck",
@@ -31,5 +47,7 @@ class BodyMeasurementForm(forms.ModelForm):
         ]
 
         widgets = {
-            "date": forms.DateInput(attrs={"type": "date"}),
+            "date": forms.DateInput(attrs={
+                "type": "date",
+                }),
         }

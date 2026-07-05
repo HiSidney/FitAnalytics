@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+
+    <section id="add-bodymeasurement">
+
+        <h2>Registrar Medidas</h2>
+        
+        <form method="post">
+            
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <button type="submit">
+                Salvar
+            </button>
+            
+        </form>
+        
+    </section>
+    
+</main>
+
+{% endblock %}

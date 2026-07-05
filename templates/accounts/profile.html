@@ -1,19 +1,77 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
 
 {% block content %}
 
-<h1>Meu Perfil</h1>
+<main class="profile-container">
 
-<form method="post">
+    <div class="profile-card">
 
-    {% csrf_token %}
+        <div class="profile-header">
+            <h1>Meu Perfil</h1>
+            <p>Mantenha suas informações atualizadas para obter análises mais precisas da sua evolução.</p>
+        </div>
 
-    {{ form.as_p }}
+        <form method="post">
 
-    <button type="submit">
-        Salvar
-    </button>
+            {% csrf_token %}
 
-</form>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.birth_date.id_for_label }}">
+                        Data de Nascimento
+                    </label>
+                    {{ form.birth_date }}
+                    {{ form.birth_date.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.sex.id_for_label }}">
+                        Sexo
+                    </label>
+                    {{ form.sex }}
+                    {{ form.sex.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.height.id_for_label }}">
+                        Altura (m)
+                    </label>
+                    {{ form.height }}
+                    {{ form.height.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.activity_level.id_for_label }}">
+                        Nível de atividade
+                    </label>
+                    {{ form.activity_level }}
+                    {{ form.activity_level.errors }}
+                </div>
+
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Salvar Alterações
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
 
 {% endblock %}
